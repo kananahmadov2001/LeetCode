@@ -5,7 +5,7 @@ import java.util.Map;
 public class LongestConsSeq {
 
   public static void main(String[] args) {
-    int[] nums = { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+    int[] nums = { 0, 0, 1, 2, 3, 4, 5, 6, 8 };
     LongestConsSeq LCS = new LongestConsSeq();
     int result = LCS.longestConsecutive(nums);
     System.out.println("Answer is " + result);
