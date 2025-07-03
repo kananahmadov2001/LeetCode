@@ -5,9 +5,9 @@ import java.util.PriorityQueue;
 
 public class LastStoneWeight {
   public static void main(String[] args) {
-    int[] nums = { 1, 2, 3, 4, 98, 45, 65 };
+    int[] stones = { 2, 7, 4, 1, 8, 1, 18, 24, 33 };
     LastStoneWeight solution = new LastStoneWeight();
-    int result = solution.lastStoneWeight(nums);
+    int result = solution.lastStoneWeight(stones);
     System.out.println(result);
   }
 
