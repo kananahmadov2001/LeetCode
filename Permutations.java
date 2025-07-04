@@ -13,7 +13,7 @@ public class Permutations {
       for (int i = 0; i <= p.size(); i++) {
         List<Integer> p_copy = new ArrayList<>(p);
         p_copy.add(i, nums[0]);
-        result.add(P_copy);
+        result.add(p_copy);
       }
     }
     return result;
