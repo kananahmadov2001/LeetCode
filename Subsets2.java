@@ -3,30 +3,25 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Subsets2 {
-  private List<List<Integer>> res;
+  public List<List<Integer>> result;
 
-  public List<List<Integer>> combinationSum2(int[] candidates, int target) {
-    res = new ArrayList<>();
-    Arrays.sort(candidates);
-    backtrack(candidates, target, 0, new ArrayList<>());
-    return res;
+  public List<List<Integer>> subsetsWithDup(int[] nums) {
+    result = new ArrayList<>();
+    Arrays.sort(nums);
+    backtrack(nums, 0, new ArrayList<>());
+    return result;
   }
 
-  private void backtrack(int[] candidates, int target, int start, List<Integer> current) {
-    if (target == 0) {
-      res.add(new ArrayList<>(current));
+  public void backtrack(int[] nums, int start, List<Integer> current) {
+
+    result.add(new ArrayList(current));
+    if (nums.length == 0)
       return;
-    }
-
-    for (int i = start; i < candidates.length; i++) {
-
-      if (i > start && candidates[i] == candidates[i - 1])
+    for (int i = start; i < nums.length; i++) {
+      if (i > start && nums[i] == nums[i - 1])
         continue;
-      if (candidates[i] > target)
-        break;
-
-      current.add(candidates[i]);
-      backtrack(candidates, target - candidates[i], i + 1, current);
+      current.add(nums[i]);
+      backtrack(nums, i + 1, current);
       current.remove(current.size() - 1);
     }
   }
