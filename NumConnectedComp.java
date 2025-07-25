@@ -7,25 +7,24 @@ import java.util.Set;
 
 public class NumConnectedComp {
   public int countComponents(int n, int[][] edges) {
-    // Step 1: Build the graph as an adjacency list
+    // step 1: build the graph as an adjacency list
     Map<Integer, List<Integer>> graph = new HashMap<>();
     for (int i = 0; i < n; i++) {
       graph.put(i, new ArrayList<>());
     }
     for (int[] edge : edges) {
       graph.get(edge[0]).add(edge[1]);
-      graph.get(edge[1]).add(edge[0]); // undirected
+      graph.get(edge[1]).add(edge[0]);
     }
 
-    // Step 2: Track visited nodes
+    // step 2: track visited nodes and dfs from every unvisited node
     Set<Integer> visited = new HashSet<>();
-    int count = 0; // connected components
+    int count = 0;
 
-    // Step 3: DFS from every unvisited node
     for (int i = 0; i < n; i++) {
       if (!visited.contains(i)) {
         dfs(i, graph, visited);
-        count++; // new component found
+        count++;
       }
     }
 
